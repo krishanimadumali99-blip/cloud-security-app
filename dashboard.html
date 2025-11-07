@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Welcome, {{ user.username }}!</p>
+<form method="POST">
+  <input name="content" placeholder="New Task" required>
+  <button type="submit">Add Task</button>
+</form>
+
+<ul>
+  {% for task in tasks %}
+    <li>{{ task.content }}</li>
+  {% endfor %}
+</ul>
+
+<a href="{{ url_for('logout') }}">Logout</a>
+{% endblock %}
